@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#03050d" />
+  <title>Happy Birthday, Meenu ❤️ // From Your Brother</title>
+
+  <!-- Futuristic Display, Cinematic Serif, Handwritten & Technical Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Dancing+Script:wght@600;700&family=Orbitron:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Futuristic Memory-Core Preloader -->
+  <div id="preloader" class="preloader" aria-label="Loading surprise">
+    <div class="preloader-grid" aria-hidden="true"></div>
+    <div class="preloader-inner">
+      <div class="preloader-ring">
+        <span class="orbital-arc arc-1"></span>
+        <span class="orbital-arc arc-2"></span>
+        <span class="preloader-heart" aria-hidden="true">❤️</span>
+      </div>
+      <p class="preloader-kicker">A BROTHER'S MEMORY ARCHIVE // FOR MEENU</p>
+      <p class="preloader-title">For My Beloved Sister, Meenu</p>
+      <p class="preloader-subtitle">Gathering childhood laughs, quiet prayers &amp; a little surprise...</p>
+      <div class="preloader-bar-wrap">
+        <div class="preloader-bar">
+          <div id="preloaderFill" class="preloader-fill"></div>
+        </div>
+        <span id="preloaderPercent" class="preloader-percent">0%</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Custom Futuristic Reticle + Heart Cursor & Plasma Sparkle Canvas -->
+  <div id="customCursor" class="custom-cursor" aria-hidden="true">
+    <span class="cursor-reticle"></span>
+    <span class="cursor-heart">❤</span>
+    <span class="cursor-aura"></span>
+  </div>
+  <canvas id="sparkleCanvas" class="fx-canvas fx-sparkle" aria-hidden="true"></canvas>
+
+  <!-- Global Atmospheric, Birthday & Futuristic Layers -->
+  <div class="birthday-backdrop" aria-hidden="true">
+    <div class="celebration-beam left"></div>
+    <div class="celebration-beam right"></div>
+    <div class="fairy-lights-garland">
+      <span></span><span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span><span></span>
+    </div>
+    <span class="bokeh-orb b1"></span>
+    <span class="bokeh-orb b2"></span>
+    <span class="bokeh-orb b3"></span>
+    <span class="bokeh-orb b4"></span>
+    <span class="bokeh-orb b5"></span>
+    <span class="bokeh-orb b6"></span>
+  </div>
+  <div class="cyber-horizon-grid" aria-hidden="true"></div>
+  <div class="cinematic-vignette" aria-hidden="true"></div>
+  <div class="cinematic-scanlines" aria-hidden="true"></div>
+
+  <!-- Anamorphic Widescreen Cinema Bars -->
+  <div class="anamorphic-bar top" aria-hidden="true"></div>
+  <div class="anamorphic-bar bottom" aria-hidden="true"></div>
+
+  <canvas id="skyCanvas" class="fx-canvas fx-sky" aria-hidden="true"></canvas>
+  <canvas id="fireworksCanvas" class="fx-canvas fx-fireworks" aria-hidden="true"></canvas>
+  <canvas id="petalsCanvas" class="fx-canvas fx-petals" aria-hidden="true"></canvas>
+  <canvas id="celebrationCanvas" class="fx-canvas fx-celebration" aria-hidden="true"></canvas>
+
+  <!-- Floating Balloons & Ambient Hearts -->
+  <div id="balloonsLayer" class="balloons-layer" aria-hidden="true"></div>
+  <div id="ambientHeartsLayer" class="ambient-hearts-layer" aria-hidden="true"></div>
+
+  <!-- Futuristic Warp Transition Veil -->
+  <div id="sceneVeil" class="scene-veil" aria-hidden="true">
+    <div class="veil-flash-line"></div>
+  </div>
+
+  <!-- Required Background Audio Element -->
+  <audio id="bgMusic" autoplay="true" loop="true" preload="auto">
+    <source src="music/birthday-song.wav" type="audio/wav" />
+    <source src="music/birthday-song.mp3" type="audio/mpeg" />
+  </audio>
+
+  <!-- Futuristic Top Cinematic HUD -->
+  <header class="top-hud" aria-label="Experience controls">
+    <div class="brand-badge">
+      <span class="brand-dot" aria-hidden="true"></span>
+      <span class="brand-name">FOR MEENU ❤️ // FROM YOUR BROTHER</span>
+    </div>
+
+    <div class="hud-actions">
+      <span id="chapterPill" class="chapter-pill">CH 01 // THE BEGINNING</span>
+      <button
+        id="fullscreenBtn"
+        class="icon-pill-btn"
+        type="button"
+        title="Toggle Fullscreen"
+        aria-label="Toggle Fullscreen"
+      >
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Futuristic Side Telemetry Chapter Rail -->
+  <nav id="chapterNav" class="chapter-nav" aria-label="Story scenes">
+    <button class="chapter-dot active" data-scene="scene-1" title="01 · The Beginning" aria-label="Scene 1: The Mysterious Beginning"></button>
+    <button class="chapter-dot" data-scene="scene-2" title="02 · Hologram Letter" aria-label="Scene 2: A Letter From The Heart"></button>
+    <button class="chapter-dot" data-scene="scene-3" title="03 · Big Reveal" aria-label="Scene 3: The Big Birthday Reveal"></button>
+    <button class="chapter-dot" data-scene="scene-4" title="04 · Memory Vault" aria-label="Scene 4: Gallery of Memories"></button>
+    <button class="chapter-dot" data-scene="scene-5" title="05 · Memory Cinema" aria-label="Scene 5: The Memory Cinema"></button>
+    <button class="chapter-dot" data-scene="scene-7" title="06 · Words That Matter" aria-label="Scene 6: Words That Matter"></button>
+    <button class="chapter-dot" data-scene="scene-8" title="07 · Secret Gift" aria-label="Scene 7: The Secret Gift"></button>
+    <button class="chapter-dot" data-scene="scene-9" title="08 · Magical Ending" aria-label="Scene 8: The Magical Ending"></button>
+  </nav>
+
+  <!-- Persistent Floating Futuristic Audio Deck (Scene 6: Music & Emotions) -->
+  <aside id="musicPlayer" class="music-player" aria-label="Background music player">
+    <button id="musicToggleBtn" class="disc-btn" type="button" title="Play Music" aria-label="Play Music">
+      <div id="musicDisc" class="music-disc">
+        <span class="disc-ring-outer"></span>
+        <span class="disc-grooves"></span>
+        <span class="disc-center">🎵</span>
+      </div>
+    </button>
+
+    <div class="music-meta">
+      <div class="music-title-row">
+        <span id="musicStatusText" class="music-status">AUDIO // STANDBY</span>
+        <div id="soundWaves" class="sound-waves" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span><span></span>
+        </div>
+      </div>
+
+      <div class="music-controls-row">
+        <button id="playPauseSmallBtn" class="mini-ctrl-btn" type="button" title="Play Music" aria-label="Play Music">▶</button>
+        <input
+          id="volumeSlider"
+          class="volume-slider"
+          type="range"
+          min="0"
+          max="1"
+          step="0.01"
+          value="0.3"
+          aria-label="Music volume"
+        />
+        <button id="muteBtn" class="mini-ctrl-btn" type="button" title="Mute" aria-label="Mute">🔊</button>
+      </div>
+    </div>
+
+    <button id="collapsePlayerBtn" class="collapse-player-btn" type="button" title="Minimize player" aria-label="Minimize music player">
+      ▾
+    </button>
+  </aside>
+
+  <!-- Main Interactive Cinematic Story -->
+  <main id="storyApp" class="story-app">
+
+    <!-- 🎬 SCENE 1: THE MYSTERIOUS BEGINNING -->
+    <section id="scene-1" class="scene scene-1 active" aria-labelledby="scene1Greeting">
+      <div class="moon-backdrop" aria-hidden="true">
+        <div class="moon-orbit-ring ring-a"></div>
+        <div class="moon-orbit-ring ring-b"></div>
+        <div class="moon-halo"></div>
+        <div class="moon-orb">
+          <span class="crater c1"></span>
+          <span class="crater c2"></span>
+          <span class="crater c3"></span>
+        </div>
+      </div>
+
+      <div class="scene-content center-stack">
+        <div class="hud-telemetry-tag">A PRIVATE TRANSMISSION // FOR MY SISTER, MEENU</div>
+
+        <div class="typewriter-stage">
+          <h1 id="scene1Greeting" class="hero-typewriter"></h1>
+          <p id="scene1Sub" class="sub-typewriter"></p>
+        </div>
+
+        <!-- Futuristic Holographic Quantum Envelope -->
+        <div id="envelopeWrapper" class="envelope-wrapper">
+          <div id="magicEnvelope" class="envelope">
+            <div class="envelope-glow"></div>
+            <div class="holo-scan-beam"></div>
+            <div class="envelope-back"></div>
+            <div class="envelope-letter-preview">
+              <span class="preview-code">SEALED FOR // MY PRINCESS</span>
+              <p class="preview-script">For You, Meenu...</p>
+              <span class="preview-heart">❤️</span>
+            </div>
+            <div class="envelope-front-left"></div>
+            <div class="envelope-front-right"></div>
+            <div class="envelope-front-bottom"></div>
+            <div class="envelope-flap">
+              <div class="wax-seal" aria-hidden="true">♥</div>
+            </div>
+          </div>
+        </div>
+
+        <button id="unlockBtn" class="glow-cta-btn hidden-until-ready" type="button">
+          <span class="btn-shimmer"></span>
+          <span class="btn-label">OPEN YOUR BIRTHDAY SURPRISE 🔐</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 💌 SCENE 2: A LETTER FROM THE HEART -->
+    <section id="scene-2" class="scene scene-2" aria-labelledby="letterSalutation">
+      <div class="scene-content center-stack">
+        <article id="heartLetter" class="letter-paper" aria-label="A letter from the heart">
+          <span class="hud-corner tl" aria-hidden="true"></span>
+          <span class="hud-corner tr" aria-hidden="true"></span>
+          <span class="hud-corner bl" aria-hidden="true"></span>
+          <span class="hud-corner br" aria-hidden="true"></span>
+          <div class="letter-foil-border"></div>
+
+          <div class="letter-header-ornament" aria-hidden="true">◈ FROM YOUR BROTHER'S HEART // FOR MEENU ◈</div>
+
+          <p id="letterSalutation" class="letter-salutation">My Dearest Sister Meenu,</p>
+
+          <div class="letter-body">
+            <p class="letter-line" style="--delay: 0.25s">Today is the day the world gave me my forever favourite person.</p>
+            <p class="letter-line" style="--delay: 0.55s">
+              We may fight over the smallest things, tease each other endlessly, and disagree on half the things we talk about — yet one thing will never change: you will always be one of the most precious parts of my life. I may not express it every day, but I am always grateful to have you as my sister, and I will always stand right beside you.
+            </p>
+            <p class="letter-line letter-closing" style="--delay: 0.85s">Ready to see what I made for you, My Princess? ❤️</p>
+          </div>
+
+          <div class="letter-signature" aria-hidden="true">
+            <span class="sig-line"></span>
+            <span class="sig-heart">Always yours, Your Brother</span>
+          </div>
+        </article>
+
+        <button id="letterContinueBtn" class="glow-cta-btn secondary-gold" type="button">
+          <span class="btn-shimmer"></span>
+          <span class="btn-label">UNWRAP YOUR CELEBRATION ✨</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 🎂 SCENE 3: THE BIG BIRTHDAY REVEAL -->
+    <section id="scene-3" class="scene scene-3" aria-labelledby="revealTitle">
+      <div id="revealBlackout" class="reveal-blackout" aria-hidden="true">
+        <div class="blackout-reticle"></div>
+        <span class="blackout-whisper">PREPARING MEENU'S CELEBRATION...</span>
+      </div>
+
+      <div class="scene-content center-stack reveal-stage">
+        <div class="reveal-headings">
+          <p class="reveal-kicker">◈ FOR MY BEAUTIFUL SISTER ◈</p>
+          <h2 id="revealTitle" class="reveal-title">HAPPY BIRTHDAY, MEENU! 🎂</h2>
+          <p class="reveal-subtitle">May your laughter stay loud, your heart stay light, and your world always shine as brightly as you make mine.</p>
+        </div>
+
+        <!-- Futuristic Holographic-Lit Cake on Orbital Pedestal -->
+        <div id="birthdayCake" class="cake-container" aria-label="Birthday cake with candles">
+          <div class="cake-holo-ring"></div>
+          <div class="cake-aura"></div>
+          <div class="candles-row">
+            <div class="candle">
+              <div class="flame-wrap">
+                <div class="flame"></div>
+                <div class="smoke"></div>
+              </div>
+              <div class="wick"></div>
+              <div class="wax"></div>
+            </div>
+            <div class="candle candle-tall">
+              <div class="flame-wrap">
+                <div class="flame"></div>
+                <div class="smoke"></div>
+              </div>
+              <div class="wick"></div>
+              <div class="wax"></div>
+            </div>
+            <div class="candle">
+              <div class="flame-wrap">
+                <div class="flame"></div>
+                <div class="smoke"></div>
+              </div>
+              <div class="wick"></div>
+              <div class="wax"></div>
+            </div>
+          </div>
+
+          <div class="cake-tier tier-top">
+            <div class="icing-drips">
+              <span></span><span></span><span></span><span></span><span></span>
+            </div>
+            <div class="cake-roses" aria-hidden="true">
+              <span class="mini-rose"></span>
+              <span class="mini-rose"></span>
+              <span class="mini-rose"></span>
+            </div>
+          </div>
+          <div class="cake-tier tier-mid">
+            <div class="icing-drips">
+              <span></span><span></span><span></span><span></span><span></span><span></span>
+            </div>
+            <div class="cake-gold-trim" aria-hidden="true"></div>
+          </div>
+          <div class="cake-tier tier-base">
+            <div class="cake-gold-trim" aria-hidden="true"></div>
+          </div>
+          <div class="cake-plate"></div>
+        </div>
+
+        <p id="wishOutcome" class="wish-outcome" aria-live="polite">
+          May every little wish in your heart come true! ❤️
+        </p>
+
+        <div class="reveal-actions">
+          <button id="makeWishBtn" class="glow-cta-btn wish-btn" type="button">
+            <span class="btn-shimmer"></span>
+            <span class="btn-label">MAKE A WISH, MEENU ✨</span>
+          </button>
+
+          <button id="toGalleryBtn" class="glow-cta-btn outline-glow hidden-step-btn" type="button">
+            <span class="btn-label">RELIVE OUR MEMORIES 📸</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 📸 SCENE 4: A GALLERY OF BEAUTIFUL MEMORIES -->
+    <section id="scene-4" class="scene scene-4 scrollable-scene" aria-labelledby="galleryHeading">
+      <div class="scene-content gallery-layout">
+        <header class="section-header reveal-on-scroll">
+          <p class="section-kicker">◈ CHAPTERS WE GREW UP IN ◈</p>
+          <h2 id="galleryHeading" class="section-title">Silly Fights, Shared Laughter &amp; Forever Memories ❤️</h2>
+          <p class="section-subtitle">Before we knew it, our childhood games turned into lifelong memories — yet every smile of yours still feels like home.</p>
+        </header>
+
+        <!-- Featured 3D Holographic Polaroid Stage -->
+        <div class="featured-polaroid-stage reveal-on-scroll">
+          <button id="prevPolaroidBtn" class="nav-circle-btn" type="button" aria-label="Previous memory">‹</button>
+
+          <div id="featuredCardSlot" class="featured-card-slot">
+            <!-- Dynamically populated by script.js from birthdayPhotos -->
+          </div>
+
+          <button id="nextPolaroidBtn" class="nav-circle-btn" type="button" aria-label="Next memory">›</button>
+        </div>
+
+        <div class="gallery-controls-bar reveal-on-scroll">
+          <div id="polaroidDots" class="polaroid-dots" aria-label="Photo slideshow indicators"></div>
+          <button id="toggleAutoSlideBtn" class="soft-pill-btn" type="button">
+            <span id="autoSlideIcon">⏸</span> Auto-Slideshow: <strong id="autoSlideState">ON</strong>
+          </button>
+        </div>
+
+        <!-- Spatial Collage Grid -->
+        <div class="collage-heading-row reveal-on-scroll">
+          <span class="collage-rule"></span>
+          <span class="collage-label">Tap any memory frame to open it full-screen, Meenu</span>
+          <span class="collage-rule"></span>
+        </div>
+
+        <div id="polaroidCollage" class="polaroid-collage">
+          <!-- Dynamically populated from birthdayPhotos -->
+        </div>
+
+        <div class="scene-footer-cta reveal-on-scroll">
+          <button id="toCinemaBtn" class="glow-cta-btn" type="button">
+            <span class="btn-shimmer"></span>
+            <span class="btn-label">WATCH OUR STORY IN MOTION 🎞️</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 🎞️ SCENE 5: THE MEMORY CINEMA -->
+    <section id="scene-5" class="scene scene-5" aria-labelledby="cinemaQuote">
+      <div id="cinemaBackdrop" class="cinema-backdrop" aria-hidden="true"></div>
+      <div class="cinema-vignette" aria-hidden="true"></div>
+      <div class="cinema-lens-flare" aria-hidden="true"></div>
+
+      <div class="cinema-stage">
+        <div class="cinema-frame-hud" aria-hidden="true">
+          <span id="cinemaFrameCode">FRAME 01</span>
+          <span>BROTHER // SISTER ARCHIVE</span>
+        </div>
+
+        <div id="cinemaSlides" class="cinema-slides">
+          <!-- Crossfading Ken Burns slides populated by script.js -->
+        </div>
+
+        <div class="cinema-overlay-ui">
+          <div class="cinema-quote-box">
+            <p class="cinema-tag">MEMORIES WITH MEENU</p>
+            <h2 id="cinemaQuote" class="cinema-quote">Years pass by, Meenu, yet the sound of our childhood laughter still echoes in my heart...</h2>
+            <p id="cinemaPhotoMeta" class="cinema-photo-meta"></p>
+          </div>
+
+          <div class="cinema-controls">
+            <div class="cinema-progress-track">
+              <div id="cinemaProgressFill" class="cinema-progress-fill"></div>
+            </div>
+
+            <div class="cinema-btn-row">
+              <div class="cinema-nav-group">
+                <button id="cinemaPrevBtn" class="soft-pill-btn" type="button" aria-label="Previous slide">‹ Prev</button>
+                <button id="cinemaPlayPauseBtn" class="soft-pill-btn" type="button" aria-label="Pause or play cinema">⏸ Pause</button>
+                <button id="cinemaNextBtn" class="soft-pill-btn" type="button" aria-label="Next slide">Next ›</button>
+              </div>
+              <button id="toWordsBtn" class="glow-cta-btn compact" type="button">
+                <span class="btn-shimmer"></span>
+                <span class="btn-label">READ WHAT I NEVER SAY OUT LOUD 💖</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 💖 SCENE 7: WORDS THAT MATTER -->
+    <section id="scene-7" class="scene scene-7" aria-labelledby="wordsMessage">
+      <div class="aurora-bg" aria-hidden="true">
+        <span class="aurora-orb orb-1"></span>
+        <span class="aurora-orb orb-2"></span>
+        <span class="aurora-orb orb-3"></span>
+      </div>
+
+      <div class="scene-content center-stack words-stage">
+        <p class="section-kicker">◈ WORDS FROM YOUR BROTHER'S HEART ◈</p>
+
+        <div class="words-card">
+          <span class="hud-corner tl" aria-hidden="true"></span>
+          <span class="hud-corner tr" aria-hidden="true"></span>
+          <span class="hud-corner bl" aria-hidden="true"></span>
+          <span class="hud-corner br" aria-hidden="true"></span>
+          <div class="quote-mark" aria-hidden="true">“</div>
+          <p id="wordsMessage" class="words-typewriter" aria-live="polite"></p>
+          <div id="wordsStepDots" class="words-dots" aria-label="Message progress"></div>
+        </div>
+
+        <div class="words-actions">
+          <button id="nextWordBtn" class="soft-pill-btn" type="button">Read Next Promise ✨</button>
+          <button id="toGiftBtn" class="glow-cta-btn hidden-step-btn" type="button">
+            <span class="btn-shimmer"></span>
+            <span class="btn-label">OPEN MY SECRET PROMISE 🎁</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 🎁 SCENE 8: THE SECRET GIFT -->
+    <section id="scene-8" class="scene scene-8" aria-labelledby="giftPrompt">
+      <div class="scene-content center-stack gift-stage">
+        <p class="section-kicker">◈ ONE LAST PROMISE // FOR MEENU ◈</p>
+        <h2 id="giftPrompt" class="gift-prompt">Wait, Meenu... There's One Last Gift From Me! 🎁</h2>
+        <p id="giftHint" class="gift-hint">Tap the glowing gift box to read what's locked inside</p>
+
+        <div class="gift-pedestal">
+          <div class="pedestal-holo-rings" aria-hidden="true"></div>
+          <div id="giftLightBurst" class="gift-light-burst" aria-hidden="true"></div>
+          <button id="giftBoxBtn" class="gift-box-3d" type="button" aria-label="Open the secret gift box">
+            <div class="gift-lid">
+              <div class="lid-top"></div>
+              <div class="lid-front"></div>
+              <div class="lid-ribbon-v"></div>
+              <div class="gift-bow">
+                <span class="bow-loop left"></span>
+                <span class="bow-loop right"></span>
+                <span class="bow-knot"></span>
+              </div>
+            </div>
+            <div class="gift-body">
+              <div class="gift-face front"></div>
+              <div class="gift-face back"></div>
+              <div class="gift-face left"></div>
+              <div class="gift-face right"></div>
+              <div class="body-ribbon-v"></div>
+              <div class="body-ribbon-h"></div>
+            </div>
+            <div class="gift-shadow"></div>
+          </button>
+        </div>
+
+        <div id="secretGiftMessage" class="secret-gift-card" aria-live="polite">
+          <span class="hud-corner tl" aria-hidden="true"></span>
+          <span class="hud-corner tr" aria-hidden="true"></span>
+          <span class="hud-corner bl" aria-hidden="true"></span>
+          <span class="hud-corner br" aria-hidden="true"></span>
+          <p class="secret-text">
+            “If I could wrap one gift for your entire life, Meenu, it wouldn't fit inside a box — it would be my lifelong promise that wherever you go, whatever you dream, and whenever you need someone in your corner, you already have a brother who will stand by you forever. ❤️”
+          </p>
+          <button id="toFinaleBtn" class="glow-cta-btn" type="button">
+            <span class="btn-shimmer"></span>
+            <span class="btn-label">SEE MY FINAL WISH FOR YOU 🌌</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 🌌 SCENE 9: THE MAGICAL ENDING -->
+    <section id="scene-9" class="scene scene-9" aria-labelledby="finaleTitle">
+      <div class="moon-backdrop finale-moon" aria-hidden="true">
+        <div class="moon-orbit-ring ring-a"></div>
+        <div class="moon-halo"></div>
+        <div class="moon-orb">
+          <span class="crater c1"></span>
+          <span class="crater c2"></span>
+        </div>
+      </div>
+
+      <div class="scene-content center-stack finale-stage">
+        <p class="reveal-kicker">◈ FOREVER MY PRINCESS // FOREVER MY SISTER ◈</p>
+        <h2 id="finaleTitle" class="finale-title">Happy Birthday, Meenu! ❤️</h2>
+        <p class="finale-subtitle">No matter how old we grow or where life takes us, you will always be my little sister, my endless reason to smile, and someone I will always be proud of.</p>
+        <p class="finale-love-note">With all the love in my heart,<br />Your Brother ❤️</p>
+
+        <div class="beating-heart-wrap" aria-hidden="true">
+          <div class="heart-orbital-ring"></div>
+          <div class="heart-pulse-ring"></div>
+          <div class="heart-pulse-ring delay"></div>
+          <span class="finale-heart">❤️</span>
+        </div>
+
+        <div class="finale-actions">
+          <button id="restartBtn" class="glow-cta-btn" type="button">
+            <span class="btn-shimmer"></span>
+            <span class="btn-label">READ AGAIN FROM THE START ↺</span>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Full-Screen Holographic Photo Lightbox -->
+  <div id="lightboxModal" class="lightbox-modal" role="dialog" aria-modal="true" aria-label="Memory photo viewer">
+    <button id="lightboxClose" class="lightbox-close" type="button" aria-label="Close photo viewer">✕</button>
+    <button id="lightboxPrev" class="lightbox-nav prev" type="button" aria-label="Previous photo">‹</button>
+    <figure class="lightbox-figure">
+      <div class="lightbox-frame">
+        <img id="lightboxImg" src="" alt="" />
+      </div>
+      <figcaption class="lightbox-caption-wrap">
+        <p id="lightboxCaption" class="lightbox-caption"></p>
+        <span id="lightboxDate" class="lightbox-date"></span>
+      </figcaption>
+    </figure>
+    <button id="lightboxNext" class="lightbox-nav next" type="button" aria-label="Next photo">›</button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
